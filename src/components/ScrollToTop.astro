@@ -1,0 +1,58 @@
+---
+---
+
+<button
+  id="scroll-to-top"
+  aria-label="Kembali ke atas"
+  class="fixed bottom-8 right-8 z-40 translate-y-20 opacity-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-teal-500/20"
+>
+  <div
+    class="flex h-12 w-12 items-center justify-center rounded-full border border-teal-500/30 bg-slate-950/80 text-teal-400 backdrop-blur hover:bg-teal-950 hover:text-teal-300"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="2"
+      stroke="currentColor"
+      class="h-6 w-6"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"></path>
+    </svg>
+  </div>
+</button>
+
+<script>
+  const scrollToTopBtn = document.getElementById("scroll-to-top");
+
+  function toggleScrollToTopBtn() {
+    if (window.scrollY > 300) {
+      scrollToTopBtn?.classList.remove("translate-y-20", "opacity-0");
+    } else {
+      scrollToTopBtn?.classList.add("translate-y-20", "opacity-0");
+    }
+  }
+
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
+
+  scrollToTopBtn?.addEventListener("click", scrollToTop);
+  window.addEventListener("scroll", toggleScrollToTopBtn);
+
+  // Handle view transitions
+  document.addEventListener("astro:page-load", () => {
+    const btn = document.getElementById("scroll-to-top");
+    if (btn) {
+      btn.addEventListener("click", scrollToTop);
+      // Re-check scroll position on navigation
+      toggleScrollToTopBtn();
+    }
+  });
+</script>
