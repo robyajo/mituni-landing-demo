@@ -1,0 +1,28 @@
+---
+import Favicon from "../assets/mituni/favicon.ico";
+
+const {
+  title = "MITUNI",
+  description = "MITUNI is a community of students, teachers, and enthusiasts who share a common interest in learning and teaching.",
+} = Astro.props;
+---
+
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="icon" href={Favicon} />
+<title>{title}</title>
+<meta name="description" content={description} />
+
+<script
+  data-goatcounter="https://my-account.goatcounter.com/count"
+  async
+  src="//gc.zgo.at/count.js"></script>
+
+<meta property="og:title" content={title} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={`https://mituni.id/${Astro.url.pathname}`} />
+<meta property="og:description" content={description} />
+<meta
+  property="og:image"
+  content={`https://mituni.id${Astro.url.pathname}/_astro/seo-banner.BZD7kegZ.webp`}
+/>
+<meta property="og:image:alt" content="" />
